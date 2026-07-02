@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Hero Animation</title>
+  </head>
+  <body>
+    <!-- SVG Filter Definition for the water effect -->
+    <svg style="display: none;">
+      <defs>
+        <filter id="water">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" id="turbulence" />
+          <feDisplacementMap id="displacement" in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="hero">
+      <div class="water-bg static-bg"></div>
+      <div class="water-bg ripple-bg"></div>
+      
+      <nav class="navbar">
+        <a href="/index.html">home</a>
+        <a href="#">ocean</a>
+        <a href="#">deep</a>
+        <div class="logo">W</div>
+        <a href="#">waves</a>
+        <a href="#">abyss</a>
+        <a href="#">contact</a>
+      </nav>
+      
+      <div class="hero-content">
+        <h1>FLUIDITY</h1>
+        <p>Interactive Water Surface</p>
+      </div>
+    </div>
+    <script type="module" src="/water.js"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@1,400..900&family=Inter:ital,opsz,wght@1,14..32,100..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #020305;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.smoke-bg {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  background-image: url('/smoke-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  transform: translate(var(--bg-x, 0px), var(--bg-y, 0px));
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 0%, rgba(2, 3, 5, 0.95) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#smokeCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  /* Screen blend mode helps light smoke pop without completely overwriting colors */
+  mix-blend-mode: screen; 
+}
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4vw;
+  z-index: 10;
+}
+
+.navbar a {
+  color: rgba(200, 210, 220, 0.7);
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 52px;
+  color: #fff;
+  font-style: italic;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  margin: 0 20px;
+  font-weight: 400;
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hero-content h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 100px;
+  font-weight: 200;
+  color: #fff;
+  letter-spacing: 15px;
+  text-shadow: 0 5px 25px rgba(255, 255, 255, 0.3);
+  margin-bottom: 10px;
+}
+
+.hero-content p {
+  font-family: 'Inter', sans-serif;
+  color: #c8d2dc;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 16px;
+}
